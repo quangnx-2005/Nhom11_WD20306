@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TravelTour - Quản lý Tour Du Lịch</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    #heroCarousel img {
+      height: 550px;
+      object-fit: cover;
+      filter: brightness(70%);
+    }
+
+    .carousel-caption {
+      bottom: 180px;
+    }
+
+    .carousel-caption h3 {
+      font-size: 2.5rem;
+      font-weight: bold;
+    }
+
+    .carousel-caption p {
+      font-size: 1.2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    footer a {
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#"><i class="fas fa-plane-departure"></i> TravelTour</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="#home">Trang chủ</a></li>
+          <li class="nav-item"><a class="nav-link" href="#trong-nuoc">Tour trong nước</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nuoc-ngoai">Tour nước ngoài</a></li>
+          <li class="nav-item"><a class="nav-link" href="#lien-he">Liên hệ</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner / Carousel -->
+  <section id="home" class="mt-5 pt-4">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="img/halong.jpg" class="d-block w-100" alt="Vịnh Hạ Long">
+          <div class="carousel-caption">
+            <h3>Khám phá Vịnh Hạ Long</h3>
+            <p>Di sản thiên nhiên thế giới - Vẻ đẹp kỳ vĩ của Việt Nam</p>
+            <a href="#trong-nuoc" class="btn btn-primary">Khám phá ngay</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="img/phuquoc.jpg" class="d-block w-100" alt="Phú Quốc">
+          <div class="carousel-caption">
+            <h3>Phú Quốc - Thiên đường nghỉ dưỡng</h3>
+            <p>Biển xanh, cát trắng, nắng vàng - điểm đến lý tưởng quanh năm</p>
+            <a href="#trong-nuoc" class="btn btn-primary">Xem tour</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="img/paris.jpg" class="d-block w-100" alt="Paris">
+          <div class="carousel-caption">
+            <h3>Khám phá Châu Âu</h3>
+            <p>Tháp Eiffel, Venice, Rome - những biểu tượng du lịch thế giới</p>
+            <a href="#nuoc-ngoai" class="btn btn-primary">Xem tour</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Tour trong nước -->
+  <section id="trong-nuoc" class="container py-5">
+    <h2 class="section-title text-primary">🏝 Tour Trong Nước</h2>
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="img/danang.jpg" class="card-img-top" alt="Đà Nẵng">
+          <div class="card-body">
+            <h5 class="card-title">Tour Đà Nẵng</h5>
+            <p class="card-text">Khám phá Bà Nà Hills, biển Mỹ Khê, phố cổ Hội An.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">3.500.000₫</span>
+              <a href="#" class="btn btn-outline-primary btn-sm">Đặt tour</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="img/nhatrang.jpg" class="card-img-top" alt="Nha Trang">
+          <div class="card-body">
+            <h5 class="card-title">Tour Nha Trang</h5>
+            <p class="card-text">Tận hưởng nắng vàng, biển xanh, và ẩm thực hải sản phong phú.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">3.200.000₫</span>
+              <a href="#" class="btn btn-outline-primary btn-sm">Đặt tour</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm">
+          <img src="img/dalat.jpg" class="card-img-top" alt="Đà Lạt">
+          <div class="card-body">
+            <h5 class="card-title">Tour Đà Lạt</h5>
+            <p class="card-text">Thành phố ngàn hoa, khí hậu mát mẻ quanh năm.</p>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="fw-bold text-danger">2.800.000₫</span>
+              <a href="#" class="btn btn-outline-primary btn-sm">Đặt tour</a>
+              <a href="./form/tour-detail/DaLat.html" class="btn btn-outline-primary w-100">Xem chi tiết</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tour nước ngoài -->
+  <section id="nuoc-ngoai" class="bg-light py-5">
+    <div class="container">
+      <h2 class="section-title text-success">🌏 Tour Nước Ngoài</h2>
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+            <img src="img/paris.jpg" class="card-img-top" alt="Paris">
+            <div class="card-body">
+              <h5 class="card-title">Tour Paris</h5>
+              <p class="card-text">Tháp Eiffel, bảo tàng Louvre, du thuyền sông Seine.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-danger">25.000.000₫</span>
+                <a href="#" class="btn btn-outline-success btn-sm">Đặt tour</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+            <img src="img/singapore.jpg" class="card-img-top" alt="Singapore">
+            <div class="card-body">
+              <h5 class="card-title">Tour Singapore</h5>
+              <p class="card-text">Khám phá Marina Bay Sands, Sentosa, Chinatown.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-danger">18.500.000₫</span>
+                <a href="#" class="btn btn-outline-success btn-sm">Đặt tour</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <div class="card shadow-sm">
+            <img src="img/japan.jpg" class="card-img-top" alt="Nhật Bản">
+            <div class="card-body">
+              <h5 class="card-title">Tour Nhật Bản</h5>
+              <p class="card-text">Tokyo, Kyoto, núi Phú Sĩ, trải nghiệm văn hóa Nhật.</p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold text-danger">32.000.000₫</span>
+                <a href="#" class="btn btn-outline-success btn-sm">Đặt tour</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="lien-he" class="bg-dark text-white text-center py-4">
+    <p class="mb-1">© 2025 TravelTour | Hotline: 0123 456 789 | Email: info@traveltour.com</p>
+    <div>
+      <a href="#" class="text-white me-2"><i class="fab fa-facebook"></i></a>
+      <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+      <a href="#" class="text-white"><i class="fab fa-twitter"></i></a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

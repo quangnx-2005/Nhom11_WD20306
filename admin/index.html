@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Quản lý Tour Du Lịch</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="./public/style.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-suitcase-rolling"></i> Quản lý Tour</h2>
+      </div>
+      <ul class="menu">
+        <li><a href="#" id="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+        <li><a href="#" id="tours"><i class="fas fa-route"></i> Tours</a></li>
+        <li><a href="#" id="bookings"><i class="fas fa-calendar-check"></i> Đặt chỗ</a></li>
+        <li><a href="#" id="comments"><i class="fas fa-comments"></i> Bình luận</a></li>
+        <li><a href="#" id="categories"><i class="fas fa-th-list"></i> Danh mục Tour</a></li>
+        <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main content -->
+    <div class="main-content">
+      <header class="main-header">
+        <div class="search-bar">
+          <input type="text" placeholder="Tìm kiếm tour...">
+          <i class="fas fa-search"></i>
+        </div>
+        <div class="user-profile">
+          <img src="https://via.placeholder.com/40" alt="Avatar">
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <!-- Dashboard section -->
+      <section class="dashboard" id="main-section">
+        <h1>Dashboard</h1>
+        <div class="stats-cards">
+          <div class="card">
+            <h2>Tổng số tour</h2>
+            <p><i class="fas fa-route"></i> 45</p>
+          </div>
+          <div class="card">
+            <h2>Doanh thu</h2>
+            <p><i class="fas fa-dollar-sign"></i> 250,000,000₫</p>
+          </div>
+          <div class="card">
+            <h2>Lượt đặt chỗ</h2>
+            <p><i class="fas fa-calendar-check"></i> 320</p>
+          </div>
+          <div class="card">
+            <h2>Bình luận</h2>
+            <p><i class="fas fa-comments"></i> 180</p>
+          </div>
+        </div>
+
+<div class="recent-tours">
+  <h2>Tour nổi bật</h2>
+  <div class="tour-grid">
+    <div class="tour-card">
+      <div class="tour-image" style="background-image: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e');"></div>
+      <div class="tour-info">
+        <h3>Phú Quốc - Thiên đường biển</h3>
+        <p>📍 Kiên Giang</p>
+        <p class="price">5.500.000₫</p>
+        <button>Xem chi tiết</button>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-image" style="background-image: url('https://images.unsplash.com/photo-1526481280690-7ead54f0d74c');"></div>
+      <div class="tour-info">
+        <h3>Đà Lạt - Thành phố ngàn hoa</h3>
+        <p>📍 Lâm Đồng</p>
+        <p class="price">2.800.000₫</p>
+        <button>Xem chi tiết</button>
+      </div>
+    </div>
+
+    <div class="tour-card">
+      <div class="tour-image" style="background-image: url('https://images.unsplash.com/photo-1587583777481-94c57b4b3e4a');"></div>
+      <div class="tour-info">
+        <h3>Hà Giang - Cao nguyên đá</h3>
+        <p>📍 Hà Giang</p>
+        <p class="price">3.200.000₫</p>
+        <button>Xem chi tiết</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+</body>
+</html>

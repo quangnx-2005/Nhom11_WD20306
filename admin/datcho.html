@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Đặt Chỗ Tour - TravelBooking Admin</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/style.css"> 
+
+    <style>
+        /* CSS Bổ Sung cho Dashboard */
+        .admin-section {
+            padding: 30px;
+        }
+        .admin-header h1 {
+            margin-bottom: 25px;
+            color: #0d6efd; 
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .data-table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .modal-content {
+            border-radius: 10px;
+        }
+        /* Đảm bảo Sidebar Bookings có trạng thái active */
+        .menu li:nth-child(3) a { /* Vị trí thứ 3 là Đặt chỗ */
+            background-color: #0d6efd !important;
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-suitcase-rolling"></i> Quản lý Tour</h2>
+            </div>
+            <ul class="menu">
+                <li><a href="index.html" id="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="tour.html" id="tours"><i class="fas fa-route"></i> Tours</a></li>
+                <li><a href="datcho.html" id="bookings"><i class="fas fa-calendar-check"></i> Đặt chỗ</a></li>
+                <li><a href="#" id="comments"><i class="fas fa-comments"></i> Bình luận</a></li>
+                <li><a href="danhmuc.html" id="categories"><i class="fas fa-th-list"></i> Danh mục Tour</a></li>
+                <li><a href="nhanvien.html" id="user"><i class="fas fa-th-list"></i> Nhân viên</a></li>
+                <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm đơn đặt chỗ...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Avatar">
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="admin-section">
+                <div class="admin-header">
+                    <h1><i class="fas fa-calendar-check"></i> Quản Lý Đặt Chỗ Tour</h1>
+                </div>
+
+                <div class="data-table-container">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="btn-group">
+                            <button class="btn btn-outline-primary active">Tất cả (50)</button>
+                            <button class="btn btn-outline-warning">Chờ Xử lý (10)</button>
+                            <button class="btn btn-outline-success">Đã Xác nhận (35)</button>
+                            <button class="btn btn-outline-danger">Đã Hủy (5)</button>
+                        </div>
+                        
+                        <div class="input-group w-35 d-none d-md-flex"> 
+                            <input type="text" class="form-control" placeholder="Tìm kiếm theo Mã Đơn/Tên KH...">
+                            <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="table-info">
+                                <tr>
+                                    <th>Mã Đơn</th>
+                                    <th>Tour Đã Đặt</th>
+                                    <th>Khách hàng</th>
+                                    <th>Tổng tiền</th>
+                                    <th>Ngày đặt</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="BK1001">
+                                    <td>BK1001</td>
+                                    <td>Khám phá Sapa - Bản Cát Cát</td>
+                                    <td>Nguyễn Văn A</td>
+                                    <td>7,980,000</td>
+                                    <td>2025-11-14</td>
+                                    <td><span class="badge bg-warning text-dark">Chờ xử lý</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info me-2 view-detail" data-bs-toggle="modal" data-bs-target="#viewBookingModal" onclick="populateViewModal('BK1001', 'Nguyễn Văn A', '0901234567', 'sapa@email.com', 'Khám phá Sapa', '2 người', '7980000', 'Chờ xử lý')">
+                                            <i class="fas fa-eye"></i> Xem
+                                        </button>
+                                        <button class="btn btn-sm btn-success confirm-booking"><i class="fas fa-check"></i> Xác nhận</button>
+                                    </td>
+                                </tr>
+                                <tr data-id="BK1002">
+                                    <td>BK1002</td>
+                                    <td>Đà Nẵng - Hội An - Thiên đường biển</td>
+                                    <td>Phạm Thị B</td>
+                                    <td>10,500,000</td>
+                                    <td>2025-11-10</td>
+                                    <td><span class="badge bg-success">Đã xác nhận</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info me-2 view-detail" data-bs-toggle="modal" data-bs-target="#viewBookingModal" onclick="populateViewModal('BK1002', 'Phạm Thị B', '0909988776', 'hoian@email.com', 'Đà Nẵng - Hội An', '4 người', '10500000', 'Đã xác nhận')">
+                                            <i class="fas fa-eye"></i> Xem
+                                        </button>
+                                        <button class="btn btn-sm btn-danger cancel-booking"><i class="fas fa-times"></i> Hủy</button>
+                                    </td>
+                                </tr>
+                                <tr data-id="BK1003">
+                                    <td>BK1003</td>
+                                    <td>Seoul - Đảo Nami (Hàn Quốc)</td>
+                                    <td>Trần Văn C</td>
+                                    <td>16,990,000</td>
+                                    <td>2025-11-01</td>
+                                    <td><span class="badge bg-danger">Đã hủy</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info me-2 view-detail" data-bs-toggle="modal" data-bs-target="#viewBookingModal" onclick="populateViewModal('BK1003', 'Trần Văn C', '0888123456', 'seoul@email.com', 'Seoul - Đảo Nami', '1 người', '16990000', 'Đã hủy')">
+                                            <i class="fas fa-eye"></i> Xem
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" disabled>Đã Hủy</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <nav>
+                        <ul class="pagination justify-content-center mt-3">
+                            <li class="page-item disabled"><a class="page-link" href="#">Trước</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Tiếp</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="modal fade" id="viewBookingModal" tabindex="-1" aria-labelledby="viewBookingModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title" id="viewBookingModalLabel"><i class="fas fa-info-circle"></i> Chi Tiết Đặt Chỗ: <span id="modalBookingId"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h4 class="text-success" id="modalTourTitle">Tên Tour</h4>
+                    <hr>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-user"></i> Thông tin Khách hàng</h6>
+                            <p><strong>Tên:</strong> <span id="modalCustomerName"></span></p>
+                            <p><strong>Điện thoại:</strong> <span id="modalPhone"></span></p>
+                            <p><strong>Email:</strong> <span id="modalEmail"></span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6><i class="fas fa-credit-card"></i> Chi tiết Đơn hàng</h6>
+                            <p><strong>Số lượng:</strong> <span id="modalQuantity"></span></p>
+                            <p><strong>Tổng tiền:</strong> <span id="modalTotal"></span></p>
+                            <p><strong>Phương thức TT:</strong> Chuyển khoản ngân hàng</p>
+                        </div>
+                    </div>
+                    
+                    <hr>
+
+                    <h6><i class="fas fa-sync-alt"></i> Cập nhật Trạng thái</h6>
+                    <div class="row align-items-end">
+                        <div class="col-md-6 mb-3">
+                            <label for="updateStatus" class="form-label">Trạng thái hiện tại: <strong class="text-warning" id="modalCurrentStatus">Chờ xử lý</strong></label>
+                            <select class="form-select" id="updateStatus">
+                                <option value="pending">Chờ xử lý</option>
+                                <option value="confirmed">Đã xác nhận</option>
+                                <option value="canceled">Đã hủy</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <button class="btn btn-warning w-100" id="btnUpdateStatus">
+                                <i class="fas fa-save"></i> Cập Nhật Trạng Thái
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * Hàm điền dữ liệu đặt chỗ hiện tại vào Modal Chi Tiết
+         */
+        function populateViewModal(id, customerName, phone, email, tourTitle, quantity, total, status) {
+            // Định dạng tiền tệ
+            const formatter = new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND',
+                minimumFractionDigits: 0
+            });
+
+            // Điền dữ liệu vào các trường trong Modal
+            document.getElementById('modalBookingId').textContent = id;
+            document.getElementById('modalTourTitle').textContent = tourTitle;
+            document.getElementById('modalCustomerName').textContent = customerName;
+            document.getElementById('modalPhone').textContent = phone;
+            document.getElementById('modalEmail').textContent = email;
+            document.getElementById('modalQuantity').textContent = quantity;
+            document.getElementById('modalTotal').textContent = formatter.format(total);
+            document.getElementById('modalCurrentStatus').textContent = status;
+
+            // Đồng bộ trạng thái vào dropdown
+            let statusValue = 'pending';
+            if (status.includes('Xác nhận')) {
+                statusValue = 'confirmed';
+                document.getElementById('modalCurrentStatus').className = 'text-success';
+            } else if (status.includes('Hủy')) {
+                statusValue = 'canceled';
+                document.getElementById('modalCurrentStatus').className = 'text-danger';
+            } else {
+                document.getElementById('modalCurrentStatus').className = 'text-warning';
+            }
+            document.getElementById('updateStatus').value = statusValue;
+        }
+
+        // Logic xử lý nút Xác nhận/Hủy (Minh họa)
+        document.querySelectorAll('.confirm-booking').forEach(button => {
+            button.addEventListener('click', function() {
+                alert('Đã gửi yêu cầu xác nhận đơn: ' + this.closest('tr').dataset.id);
+                // Thực hiện AJAX call tại đây để cập nhật DB
+            });
+        });
+
+        document.querySelectorAll('.cancel-booking').forEach(button => {
+            button.addEventListener('click', function() {
+                if (confirm('Bạn có chắc chắn muốn HỦY đơn: ' + this.closest('tr').dataset.id + '?')) {
+                    alert('Đã gửi yêu cầu hủy đơn.');
+                    // Thực hiện AJAX call tại đây để cập nhật DB
+                }
+            });
+        });
+
+        document.getElementById('btnUpdateStatus').addEventListener('click', function() {
+            const newStatus = document.getElementById('updateStatus').value;
+            const currentId = document.getElementById('modalBookingId').textContent;
+            alert('Cập nhật trạng thái đơn ' + currentId + ' sang: ' + newStatus);
+             // Thực hiện AJAX call tại đây để cập nhật DB
+        });
+    </script>
+</body>
+</html>

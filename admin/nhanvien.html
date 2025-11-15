@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Nhân Viên - TravelBooking Admin</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="./public/style.css"> 
+
+    <style>
+        /* CSS Bổ Sung cho Dashboard */
+        .admin-section {
+            padding: 30px;
+        }
+        .admin-header h1 {
+            margin-bottom: 25px;
+            color: #0d6efd; 
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .data-table-container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .modal-content {
+            border-radius: 10px;
+        }
+        /* Giả định thêm mục "Nhân viên" vào Sidebar, đây là vị trí giả định thứ 6 */
+        /* Nếu bạn có 5 mục cũ (Dashboard, Tours, Bookings, Comments, Categories), đây sẽ là mục thứ 6 */
+        /* Tôi dùng màu đỏ để giả định mục mới */
+        .menu li:nth-child(6) a { 
+            background-color: #dc3545; /* Màu đỏ nổi bật cho mục Nhân viên mới */
+            color: #fff !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-suitcase-rolling"></i> Quản lý Admin</h2>
+            </div>
+            <ul class="menu">
+                <li><a href="index.html" id="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                <li><a href="tour.html" id="tours"><i class="fas fa-route"></i> Tours</a></li>
+                <li><a href="datcho.html" id="bookings"><i class="fas fa-calendar-check"></i> Đặt chỗ</a></li>
+                <li><a href="#" id="comments"><i class="fas fa-comments"></i> Bình luận</a></li>
+                <li><a href="danhmuc.html" id="categories"><i class="fas fa-th-list"></i> Danh mục Tour</a></li>
+                <li><a href="nhanvien.html" id="employees"><i class="fas fa-users"></i> Nhân viên</a></li>
+                <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a></li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <header class="main-header">
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm nhân viên...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="user-profile">
+                    <img src="https://via.placeholder.com/40" alt="Avatar">
+                    <span>Admin</span>
+                </div>
+            </header>
+
+            <section class="admin-section">
+                <div class="admin-header">
+                    <h1><i class="fas fa-users"></i> Quản Lý Danh Sách Nhân Viên</h1>
+                </div>
+
+                <div class="data-table-container">
+                    
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addEmployeeModal">
+                            <i class="fas fa-user-plus"></i> Thêm Nhân Viên Mới
+                        </button>
+                        
+                        <div class="input-group w-35 d-none d-md-flex"> 
+                            <select class="form-select">
+                                <option value="">Lọc theo Chức vụ</option>
+                                <option value="sale">Nhân viên Sale</option>
+                                <option value="ketoan">Kế toán</option>
+                                <option value="admin">Quản trị viên</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped">
+                            <thead class="table-info">
+                                <tr>
+                                    <th>Mã NV</th>
+                                    <th>Họ Tên</th>
+                                    <th>Email</th>
+                                    <th>Điện thoại</th>
+                                    <th>Chức vụ</th>
+                                    <th>Trạng thái</th>
+                                    <th>Hành động</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr data-id="NV001">
+                                    <td>NV001</td>
+                                    <td>Trần Thị Mai</td>
+                                    <td>mai.tt@tb.com</td>
+                                    <td>0901 123 456</td>
+                                    <td>Quản trị viên</td>
+                                    <td><span class="badge bg-primary">Hoạt động</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal" data-bs-target="#editEmployeeModal" onclick="populateEditForm('NV001', 'Trần Thị Mai', 'mai.tt@tb.com', '0901123456', 'admin', 'active')">
+                                            <i class="fas fa-edit"></i> Sửa
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteEmployeeModal" data-name="Trần Thị Mai">
+                                            <i class="fas fa-trash-alt"></i> Xóa
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr data-id="NV005">
+                                    <td>NV005</td>
+                                    <td>Nguyễn Văn Bình</td>
+                                    <td>binh.nv@tb.com</td>
+                                    <td>0902 987 654</td>
+                                    <td>Nhân viên Sale</td>
+                                    <td><span class="badge bg-success">Hoạt động</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal" data-bs-target="#editEmployeeModal" onclick="populateEditForm('NV005', 'Nguyễn Văn Bình', 'binh.nv@tb.com', '0902987654', 'sale', 'active')">
+                                            <i class="fas fa-edit"></i> Sửa
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteEmployeeModal" data-name="Nguyễn Văn Bình">
+                                            <i class="fas fa-trash-alt"></i> Xóa
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr data-id="NV010">
+                                    <td>NV010</td>
+                                    <td>Lê Thanh Tùng</td>
+                                    <td>tung.lt@tb.com</td>
+                                    <td>0912 345 678</td>
+                                    <td>Kế toán</td>
+                                    <td><span class="badge bg-secondary">Tạm nghỉ</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-warning me-2" data-bs-toggle="modal" data-bs-target="#editEmployeeModal" onclick="populateEditForm('NV010', 'Lê Thanh Tùng', 'tung.lt@tb.com', '0912345678', 'ketoan', 'inactive')">
+                                            <i class="fas fa-edit"></i> Sửa
+                                        </button>
+                                        <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#deleteEmployeeModal" data-name="Lê Thanh Tùng">
+                                            <i class="fas fa-trash-alt"></i> Xóa
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <nav>
+                        <ul class="pagination justify-content-center mt-3">
+                            <li class="page-item disabled"><a class="page-link" href="#">Trước</a></li>
+                            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                            <li class="page-item"><a class="page-link" href="#">2</a></li>
+                            <li class="page-item"><a class="page-link" href="#">Tiếp</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </section>
+        </div>
+    </div>
+    <div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="addEmployeeModalLabel"><i class="fas fa-user-plus"></i> Thêm Nhân Viên Mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addEmployeeForm">
+                        <div class="mb-3">
+                            <label for="addFullName" class="form-label">Họ Tên</label>
+                            <input type="text" class="form-control" id="addFullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="addEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addPhone" class="form-label">Điện thoại</label>
+                            <input type="text" class="form-control" id="addPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="addPosition" class="form-label">Chức vụ</label>
+                            <select class="form-select" id="addPosition" required>
+                                <option value="" selected disabled>Chọn chức vụ...</option>
+                                <option value="sale">Nhân viên Sale</option>
+                                <option value="ketoan">Kế toán</option>
+                                <option value="admin">Quản trị viên</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="addPassword" class="form-label">Mật khẩu (Mặc định)</label>
+                            <input type="password" class="form-control" id="addPassword" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" form="addEmployeeForm" class="btn btn-success"><i class="fas fa-save"></i> Thêm Nhân Viên</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="editEmployeeModal" tabindex="-1" aria-labelledby="editEmployeeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-white">
+                    <h5 class="modal-title" id="editEmployeeModalLabel"><i class="fas fa-edit"></i> Chỉnh Sửa Thông Tin Nhân Viên</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editEmployeeForm">
+                        <div class="mb-3">
+                            <label for="editEmployeeID" class="form-label">Mã NV</label>
+                            <input type="text" class="form-control" id="editEmployeeID" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editFullName" class="form-label">Họ Tên</label>
+                            <input type="text" class="form-control" id="editFullName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="editEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editPhone" class="form-label">Điện thoại</label>
+                            <input type="text" class="form-control" id="editPhone">
+                        </div>
+                        <div class="mb-3">
+                            <label for="editPosition" class="form-label">Chức vụ</label>
+                            <select class="form-select" id="editPosition" required>
+                                <option value="sale">Nhân viên Sale</option>
+                                <option value="ketoan">Kế toán</option>
+                                <option value="admin">Quản trị viên</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editStatus" class="form-label">Trạng thái làm việc</label>
+                            <select class="form-select" id="editStatus" required>
+                                <option value="active">Hoạt động</option>
+                                <option value="inactive">Tạm nghỉ</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="editPassword" class="form-label">Đổi Mật khẩu (Để trống nếu không đổi)</label>
+                            <input type="password" class="form-control" id="editPassword">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submit" form="editEmployeeForm" class="btn btn-warning"><i class="fas fa-save"></i> Lưu Thay Đổi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="modal fade" id="deleteEmployeeModal" tabindex="-1" aria-labelledby="deleteEmployeeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteEmployeeModalLabel"><i class="fas fa-exclamation-triangle"></i> Xác Nhận Xóa</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Bạn có chắc chắn muốn xóa nhân viên **<span id="employeeToDelete">Họ tên nhân viên</span>** không?</p>
+                    <p class="text-danger small">Tài khoản này sẽ bị vô hiệu hóa.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Xóa Vĩnh Viễn</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /**
+         * Hàm điền dữ liệu nhân viên hiện tại vào Modal Chỉnh Sửa
+         */
+        function populateEditForm(id, fullName, email, phone, position, status) {
+            document.getElementById('editEmployeeID').value = id;
+            document.getElementById('editFullName').value = fullName;
+            document.getElementById('editEmail').value = email;
+            // Loại bỏ khoảng trắng trong số điện thoại để khớp với input
+            document.getElementById('editPhone').value = phone.replace(/ /g, ''); 
+            document.getElementById('editPosition').value = position;
+            document.getElementById('editStatus').value = status;
+            document.getElementById('editPassword').value = ''; // Luôn để trống trường mật khẩu khi mở
+        }
+
+        // Logic để điền tên nhân viên vào Modal Xóa
+        const deleteEmployeeModal = document.getElementById('deleteEmployeeModal');
+        deleteEmployeeModal.addEventListener('show.bs.modal', event => {
+            // Lấy nút đã kích hoạt modal
+            const button = event.relatedTarget;
+            // Lấy dữ liệu tên từ thuộc tính data-name
+            const employeeName = button.getAttribute('data-name');
+            // Cập nhật nội dung trong modal
+            const modalBodyInput = deleteEmployeeModal.querySelector('#employeeToDelete');
+            modalBodyInput.textContent = employeeName;
+        });
+    </script>
+</body>
+</html>

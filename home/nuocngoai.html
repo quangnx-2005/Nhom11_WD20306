@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Du Lịch Nước Ngoài - TravelBooking</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* CSS Tùy chỉnh */
+        body {
+            background-color: #f8f9fa; /* Màu nền nhẹ */
+        }
+
+        .header-section {
+            background-color: #0d6efd; /* Màu xanh dương chủ đạo */
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 20px;
+        }
+
+        .tour-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+            height: 100%; /* Đảm bảo các card có chiều cao bằng nhau */
+        }
+
+        .tour-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .tour-card img {
+            height: 200px; /* Chiều cao cố định cho ảnh */
+            object-fit: cover;
+        }
+
+        .tour-info {
+            padding: 15px;
+        }
+
+        .tour-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #dc3545; /* Màu đỏ cho giá */
+        }
+        
+        .tour-old-price {
+            text-decoration: line-through;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .tour-duration {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .filter-sidebar {
+            background-color: #ffffff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-3">
+        <a class="navbar-brand" href="#">TravelBooking</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Trang chủ</a></li>
+                <li class="nav-item"><a class="nav-link" href="trongnuoc.html">Tour trong nước</a></li>
+                <li class="nav-item"><a class="nav-link active" aria-current="page" href="nuocngoai.html">Tour nước ngoài</a></li>
+                <li class="nav-item"><a class="nav-link" href="#">Liên hệ</a></li>
+
+                <li class="nav-item ms-3">
+                    <a class="btn btn-light text-primary" href="dangnhap.html">
+                        <i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="header-section text-center">
+        <div class="container">
+            <h1>TOUR DU LỊCH NƯỚC NGOÀI</h1>
+            <p class="lead">Khám phá những nền văn hóa và vùng đất mới trên toàn thế giới</p>
+        </div>
+    </header>
+
+    <div class="container my-4">
+        <div class="row">
+            
+            <div class="col-lg-3 mb-4">
+                <div class="filter-sidebar sticky-top" style="top: 20px;">
+                    <h4 class="mb-3 text-primary"><i class="fas fa-filter"></i> Bộ Lọc Tìm Kiếm</h4>
+                    <hr>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Châu Lục:</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chaua">
+                            <label class="form-check-label" for="chaua">Châu Á (12)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chauau">
+                            <label class="form-check-label" for="chauau">Châu Âu (5)</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="chumy">
+                            <label class="form-check-label" for="chumy">Châu Mỹ (3)</label>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Ngân sách:</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="priceFilter" id="price1">
+                            <label class="form-check-label" for="price1">Dưới 10.000.000đ</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="priceFilter" id="price2">
+                            <label class="form-check-label" for="price2">10.000.000đ - 25.000.000đ</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="priceFilter" id="price3">
+                            <label class="form-check-label" for="price3">Trên 25.000.000đ</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-danger w-100 mt-2">Áp Dụng</button>
+                </div>
+            </div>
+
+            <div class="col-lg-9">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+                    <div class="col">
+                        <div class="card tour-card">
+                            <img src="https://via.placeholder.com/400x200?text=Seoul+Korea" class="card-img-top" alt="Tour Hàn Quốc">
+                            <div class="tour-info">
+                                <h5 class="card-title text-primary">Seoul - Đảo Nami (Hàn Quốc)</h5>
+                                <p class="tour-duration"><i class="far fa-clock"></i> 5 Ngày 4 Đêm</p>
+                                <p class="card-text">Ngắm lá vàng, thưởng thức ẩm thực đường phố độc đáo.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="tour-old-price">18.000.000đ</div>
+                                        <div class="tour-price">16.990.000đ</div>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col">
+                        <div class="card tour-card">
+                            <img src="https://via.placeholder.com/400x200?text=Paris+France" class="card-img-top" alt="Tour Paris">
+                            <div class="tour-info">
+                                <h5 class="card-title text-primary">Pháp - Ý - Thụy Sĩ (Châu Âu)</h5>
+                                <p class="tour-duration"><i class="far fa-clock"></i> 7 Ngày 6 Đêm</p>
+                                <p class="card-text">Khám phá tháp Eiffel, đấu trường Colosseum lịch sử.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="tour-old-price">45.000.000đ</div>
+                                        <div class="tour-price">42.500.000đ</div>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card tour-card">
+                            <img src="https://via.placeholder.com/400x200?text=Bangkok+Thailand" class="card-img-top" alt="Tour Thái Lan">
+                            <div class="tour-info">
+                                <h5 class="card-title text-primary">Thái Lan: Bangkok - Pattaya</h5>
+                                <p class="tour-duration"><i class="far fa-clock"></i> 5 Ngày 4 Đêm</p>
+                                <p class="card-text">Mua sắm thả ga và tận hưởng không khí lễ hội sôi động.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="tour-price">7.990.000đ</div>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col">
+                        <div class="card tour-card">
+                            <img src="https://via.placeholder.com/400x200?text=Fuji+Japan" class="card-img-top" alt="Tour Nhật Bản">
+                            <div class="tour-info">
+                                <h5 class="card-title text-primary">Nhật Bản: Tokyo - Núi Phú Sĩ</h5>
+                                <p class="tour-duration"><i class="far fa-clock"></i> 6 Ngày 5 Đêm</p>
+                                <p class="card-text">Ngắm hoa anh đào (hoặc lá phong) và trải nghiệm Shinkansen.</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="tour-old-price">35.000.000đ</div>
+                                        <div class="tour-price">32.800.000đ</div>
+                                    </div>
+                                    <a href="#" class="btn btn-sm btn-outline-primary">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    </div>
+            </div>
+        </div>
+    </div>
+
+    <br><br>
+
+    <footer class="bg-dark text-light text-center py-3 mt-5">
+        © 2025 TravelBooking - All rights reserved.
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
